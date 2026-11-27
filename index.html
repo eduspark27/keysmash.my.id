@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KEYSMASH – 10 Finger Typing Arena</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--bg:#f3e8ff;--ink:#14061f;--card:#fff;--pu:#8b3dff;--pk:#ff4fa3;--lt:#ffd1ec;--yl:#ffe45e;--sh:5px 5px 0 var(--ink);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b0b2e;--ink:#fff;--card:#2a1245;--lt:#4a1a5e;--sh:5px 5px 0 #ff4fa3}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;background-image:radial-gradient(var(--pu) 1.2px,transparent 1.2px);background-size:22px 22px;min-height:100vh}
+.bar{display:flex;align-items:center;gap:12px;padding:10px 18px;background:var(--pu);border-bottom:4px solid var(--ink);position:sticky;top:0;z-index:5}
+.logo{font-weight:700;font-size:26px;color:#fff;letter-spacing:-1px;text-shadow:3px 3px 0 var(--pk),3px 3px 0 var(--ink);cursor:pointer}
+.sp{flex:1}.who{background:var(--yl);color:#14061f;border:3px solid #14061f;padding:4px 10px;font-weight:700;box-shadow:3px 3px 0 #14061f;font-size:14px}
+.tick{background:var(--ink);color:var(--yl);overflow:hidden;white-space:nowrap;border-bottom:4px solid var(--ink);font-family:"Space Mono",monospace;font-size:13px}
+.tick div{display:inline-block;padding:6px 0;animation:mq 22s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+main{max-width:980px;margin:0 auto;padding:22px 16px 60px}
+.card{background:var(--card);border:4px solid var(--ink);box-shadow:var(--sh);padding:22px;margin-bottom:22px}
+h1{font-size:clamp(34px,7vw,64px);line-height:.95;margin:0 0 10px;letter-spacing:-2px}
+h1 span{background:var(--pk);color:#14061f;padding:0 8px;border:3px solid var(--ink);display:inline-block;transform:rotate(-2deg)}
+h2{margin:0 0 12px;font-size:28px}
+.btn{font:700 17px "Space Grotesk",sans-serif;background:var(--pk);color:#14061f;border:4px solid var(--ink);padding:12px 20px;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:.08s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.btn.pu{background:var(--pu);color:#fff}.btn.yl{background:var(--yl)}.btn.sm{padding:6px 10px;font-size:14px;box-shadow:3px 3px 0 var(--ink)}
+input{font:700 20px "Space Grotesk",sans-serif;border:4px solid var(--ink);padding:12px;width:100%;background:var(--card);color:var(--ink);box-shadow:var(--sh);outline:none}input:focus{background:var(--lt)}
+.hero{display:grid;grid-template-columns:1fr 220px;gap:18px;align-items:center}
+@media(max-width:700px){.hero{grid-template-columns:1fr}}
+.mas{width:200px;margin:auto;animation:fl 2.2s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-14px) rotate(3deg)}}
+.mas.sm{width:70px}.eye{transform-box:fill-box;transform-origin:center;animation:bl 4s infinite}@keyframes bl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.mas .mo{display:none}.mas.oops .mo{display:block}.mas.oops .ms{display:none}.mas.oops{animation:sh .3s}.mas.yay{animation:jp .5s infinite}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}@keyframes jp{50%{transform:translateY(-22px) scale(1.06)}}
+.bub{background:var(--yl);color:#14061f;border:3px solid #14061f;padding:8px 12px;font-weight:700;font-size:14px;box-shadow:3px 3px 0 #14061f;text-align:center;margin-bottom:8px}
+.lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.lc{border:4px solid var(--ink);padding:16px;background:var(--card);box-shadow:var(--sh);position:relative}
+.lc:nth-child(odd){background:var(--lt)}.lc.lock{opacity:.55;filter:grayscale(.6)}
+.lc .n{position:absolute;top:-16px;right:12px;background:var(--pu);color:#fff;border:3px solid var(--ink);font-weight:700;font-size:22px;padding:0 10px;transform:rotate(4deg)}
+.lc h3{margin:6px 0}.lc p{margin:4px 0 12px;font-size:14px}.pill{display:inline-block;border:2px solid var(--ink);padding:1px 8px;font-size:12px;font-weight:700;background:var(--yl);color:#14061f;margin-right:4px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.st{flex:1;min-width:90px;border:3px solid var(--ink);padding:6px 10px;background:var(--yl);color:#14061f;box-shadow:3px 3px 0 var(--ink)}.st b{font-size:26px;display:block}
+.txt{font:400 26px/1.7 "Space Mono",monospace;border:4px solid var(--ink);padding:16px;background:var(--card);word-break:break-word;min-height:120px;cursor:text}
+.txt span{padding:1px 0}.txt .d{color:var(--pu)}.txt .c{background:var(--pk);color:#14061f;outline:3px solid var(--ink)}.txt .x{background:#ff3b3b;color:#fff}
+.kb{margin-top:16px;display:flex;flex-direction:column;gap:6px;align-items:center}.kr{display:flex;gap:6px}
+.k{width:clamp(22px,6.4vw,48px);height:clamp(28px,6.4vw,48px);border:3px solid var(--ink);display:grid;place-items:center;font:700 clamp(10px,3vw,16px) "Space Mono",monospace;background:var(--card);box-shadow:2px 2px 0 var(--ink)}
+.k.on{background:var(--pk);color:#14061f;transform:translate(2px,2px);box-shadow:0 0 0 var(--ink);animation:pp .5s infinite alternate}@keyframes pp{to{background:var(--yl)}}.k.sp{width:min(260px,50vw)}
+table{width:100%;border-collapse:collapse;font-size:14px}th{background:var(--pu);color:#fff;text-align:left}th,td{border:3px solid var(--ink);padding:6px 8px}tr:nth-child(even) td{background:var(--lt)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.hide{display:none!important}.sc{overflow-x:auto}
+.big{font-size:clamp(50px,12vw,110px);font-weight:700;line-height:1;color:var(--pk);-webkit-text-stroke:3px var(--ink)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border:3px solid var(--pk);font-weight:700;z-index:9}
+footer{text-align:center;padding:20px;font-size:13px}footer a{color:var(--ink);font-weight:700;cursor:pointer}
+</style></head><body>
+<div class="bar"><div class="logo" onclick="go('levels')">KEYSMASH!</div><div class="sp"></div><div class="who hide" id="who"></div></div>
+<div class="tick"><div>★ TYPE FASTER ★ SMASH THE KEYS ★ 10 FINGERS ONLY ★ NO LOOKING DOWN ★ LEVEL UP ★ TYPE FASTER ★ SMASH THE KEYS ★ 10 FINGERS ONLY ★ NO LOOKING DOWN ★ LEVEL UP ★&nbsp;</div></div>
+<main>
+<section id="s-id" class="card"><div class="hero"><div>
+<h1>Ngetik <span>10 Jari</span> tanpa lirik keyboard.</h1>
+<p style="font-size:18px;margin:0 0 16px">5 level, dari home row sampai angka &amp; simbol. Masukkan nama lengkapmu dulu ya!</p>
+<input id="nm" maxlength="60" placeholder="Nama lengkap…" autocomplete="name"><div style="height:14px"></div>
+<button class="btn" onclick="start()">MULAI NGETIK →</button></div>
+<div><div class="bub" id="bub0">Haii, aku Kiko! Yuk jadi jago ngetik!</div><div id="mascot0"></div></div></div></section>
+
+<section id="s-levels" class="hide"><div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div id="mascot1" style="width:90px"></div><div><h2 style="margin:0" id="hi"></h2><div>Selesaikan level dengan akurasi ≥ 85% untuk membuka level berikutnya.</div></div><div class="sp"></div><button class="btn yl" onclick="openLb()">🏆 LEADERBOARD</button></div><div class="lv" id="lv"></div></section>
+
+<section id="s-game" class="hide"><div class="card">
+<div class="row"><button class="btn sm yl" onclick="go('levels')">← Level</button><b id="gt"></b><div class="sp"></div></div>
+<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div style="width:90px" id="mascot2"></div><div class="bub" id="bub2" style="flex:1;margin:0">Klik kotak teks lalu mulai ngetik!</div></div><br>
+<div class="stats"><div class="st">WPM<b id="w">0</b></div><div class="st">AKURASI<b id="a">100%</b></div><div class="st">SALAH<b id="e">0</b></div><div class="st">PROGRES<b id="p">0%</b></div></div>
+<div class="txt" id="txt" tabindex="0"></div><div class="kb" id="kb"></div></div></section>
+
+<section id="s-res" class="card hide" style="text-align:center"><div id="mascot3" style="width:150px;margin:auto"></div><h2 id="rt"></h2><div class="big" id="rs"></div><p id="rd" style="font-size:18px"></p><div class="row" style="justify-content:center"><button class="btn" onclick="play(cur)">ULANGI</button><button class="btn pu" id="nx">LEVEL BERIKUTNYA</button><button class="btn yl" onclick="go('levels')">MENU</button></div></section>
+
+<section id="s-lb" class="card hide"><div class="row"><button class="btn sm yl" onclick="go(name?'levels':'id')">← Kembali</button></div><h2>🏆 Leaderboard Top 10</h2><div id="lbb"></div></section>
+
+<section id="s-admin" class="card hide"><h2>🛠 Dashboard Admin</h2><div id="adm"></div></section>
+</main>
+<footer><span onclick="tap()" style="user-select:none">KEYSMASH © 2026</span> · <a onclick="openLb()">🏆 Leaderboard</a> <a id="adl" class="hide" onclick="openAdmin()">· Admin</a></footer>
+<script>
+const LV=[
+{n:"Home Row",d:"Jari standar: a s d f g h j k l ;",l:["asdf jkl; asdf jkl; fdsa ;lkj","ada saja kaja gaja sala lagak jaga","salad flask glass shaka hall dash","a sad lad; a glad dad; ask dad"]},
+{n:"Top Row",d:"Baris atas: q w e r t y u i o p",l:["qwer tyui op qwer tyui op","type write power tower pretty quite","you were out per tire pure ripe","pot wire your quiet route equip"]},
+{n:"Bottom Row",d:"Baris bawah: z x c v b n m , .",l:["zxcv bnm, zxcv bnm.","zoom cabin vibe box mix zinc bank","name cave band main very exam, cab","combine banana convex zebra, canvas."]},
+{n:"Kalimat & Huruf Besar",d:"Shift, koma, titik, kalimat utuh",l:["Belajar mengetik itu seru, asal rajin berlatih.","Aku suka Surabaya, kotanya panas tapi ramai.","Jari kiri dan kanan harus kompak, ya.","Pelan-pelan saja, yang penting akurat."]},
+{n:"Angka & Simbol",d:"Baris angka, tanda baca, paragraf",l:["Tanggal 17 Agustus 2026, pukul 08.30 - lomba #1!","Kode: A1-B2-C3; skor (95) dan 100!","Total 1.250 + 3.750 = 5.000 poin.","Level 5 selesai (100%), hebat banget!"]}];
+const ROWS=["1234567890-","qwertyuiop","asdfghjkl;'","zxcvbnm,."];
+const SH={"!":"1","#":"3","(":"9",")":"0",":":";"};
+const MSG={yay:["Keren banget! 🔥","Jarimu ngebut!","Mantap, lanjut!"],oops:["Ups, salah tombol!","Pelan-pelan aja~","Fokus, fokus!"]};
+const $=id=>document.getElementById(id);
+let name="",cur=0,prog=[1],T="",I=0,er=0,ks=0,t0=0,tm=null,done=false,db=null,usr=null,unsub=null;
+const SVG=`<svg class="mas" viewBox="0 0 120 120"><path d="M20 40 L26 8 L52 28Z M100 40 L94 8 L68 28Z" fill="#8b3dff" stroke="#14061f" stroke-width="4" stroke-linejoin="round"/><rect x="10" y="26" width="100" height="84" rx="26" fill="#ff4fa3" stroke="#14061f" stroke-width="5"/><g class="eye"><circle cx="42" cy="62" r="13" fill="#fff" stroke="#14061f" stroke-width="4"/><circle cx="45" cy="63" r="6" fill="#14061f"/></g><g class="eye"><circle cx="78" cy="62" r="13" fill="#fff" stroke="#14061f" stroke-width="4"/><circle cx="75" cy="63" r="6" fill="#14061f"/></g><ellipse cx="26" cy="82" rx="7" ry="4" fill="#ffd1ec"/><ellipse cx="94" cy="82" rx="7" ry="4" fill="#ffd1ec"/><path class="ms" d="M46 88 Q60 102 74 88" fill="#fff" stroke="#14061f" stroke-width="4" stroke-linecap="round"/><ellipse class="mo" cx="60" cy="94" rx="8" ry="9" fill="#14061f"/></svg>`;
+["0","1","2","3"].forEach(i=>$("mascot"+i).innerHTML=SVG);
+const mas=()=>[...document.querySelectorAll(".mas")];
+function mood(c,msg){mas().forEach(m=>{m.classList.remove("oops","yay");if(c)m.classList.add(c)});if(c)setTimeout(()=>mas().forEach(m=>m.classList.remove("oops","yay")),c=="oops"?400:900);if(msg)$("bub2").textContent=msg}
+function toast(t){const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
+function go(v){["id","levels","game","res","admin","lb"].forEach(x=>$("s-"+x).classList.toggle("hide",x!=v));if(v!="game")clearInterval(tm);if(v=="levels")drawLv();window.scrollTo(0,0)}
+try{name=localStorage.getItem("ks_name")||"";prog=JSON.parse(localStorage.getItem("ks_prog")||"[1]")}catch(e){}
+if(name)$("nm").value=name;
+function save(){try{localStorage.setItem("ks_name",name);localStorage.setItem("ks_prog",JSON.stringify(prog))}catch(e){}}
+function start(){const v=$("nm").value.trim().replace(/\s+/g," ");if(v.length<3||!v.includes(" ")&&v.length<3){toast("Isi nama lengkapmu dulu ya!");$("nm").focus();return}name=v;save();$("who").textContent="👤 "+name;$("who").classList.remove("hide");go("levels")}
+function drawLv(){$("hi").textContent="Halo, "+name.split(" ")[0]+"! Pilih level:";$("lv").innerHTML="";LV.forEach((L,i)=>{const open=i==0||prog.includes(i+1);const d=document.createElement("div");d.className="lc"+(open?"":" lock");d.innerHTML=`<div class="n">${i+1}</div><h3></h3><p></p><span class="pill">${open?"TERBUKA":"🔒 TERKUNCI"}</span>`;d.querySelector("h3").textContent=L.n;d.querySelector("p").textContent=L.d;const b=document.createElement("button");b.className="btn sm";b.style.marginTop="10px";b.textContent=open?"MAIN":"Kunci";b.disabled=!open;b.onclick=()=>play(i);d.appendChild(b);$("lv").appendChild(d)})}
+function kb(){$("kb").innerHTML=ROWS.map((r,i)=>`<div class="kr" style="margin-left:${i*10}px">${[...r].map(c=>`<div class="k" data-k="${c}">${c}</div>`).join("")}</div>`).join("")+`<div class="kr"><div class="k sp" data-k=" ">SPASI</div></div>`}
+function hl(){document.querySelectorAll(".k.on").forEach(k=>k.classList.remove("on"));let c=T[I];if(!c)return;c=SH[c]||c.toLowerCase();const k=document.querySelector(`.k[data-k="${CSS.escape(c)}"]`);if(k)k.classList.add("on")}
+function rnd(a){return a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1])}
+function play(i){cur=i;const L=LV[i];T=rnd(L.l).slice(0,3).join(" ");I=0;er=0;ks=0;t0=0;done=false;clearInterval(tm);$("gt").textContent="LEVEL "+(i+1)+" · "+L.n;kb();draw();stat();go("game");mood(null,"Klik kotak teks lalu mulai ngetik!");$("txt").focus()}
+function draw(){const t=$("txt");t.innerHTML="";[...T].forEach((c,i)=>{const s=document.createElement("span");s.textContent=c==" "?"\u00a0":c;s.className=i<I?"d":i==I?"c":"";s.id="c"+i;t.appendChild(s)});hl()}
+function stat(){const m=t0?(Date.now()-t0)/60000:0;const w=m>0?Math.round(I/5/m):0;const a=ks?Math.round((ks-er)/ks*100):100;$("w").textContent=w;$("a").textContent=a+"%";$("e").textContent=er;$("p").textContent=Math.round(I/T.length*100)+"%"}
+document.addEventListener("keydown",e=>{if($("s-game").classList.contains("hide")||done||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key.length!=1)return;e.preventDefault();if(!t0){t0=Date.now();tm=setInterval(stat,250)}ks++;if(e.key==T[I]){I++;const c=$("c"+(I-1));if(c)c.className="d";const n=$("c"+I);if(n)n.className="c";if(I%12==0)mood("yay",MSG.yay[I/12%3|0]);hl();stat();if(I>=T.length)finish()}else{er++;mood("oops",MSG.oops[er%3]);const c=$("c"+I);c.classList.add("x");setTimeout(()=>c.classList.remove("x"),250);stat()}});
+async function finish(){done=true;clearInterval(tm);const m=(Date.now()-t0)/60000;const wpm=Math.round(T.length/5/m);const acc=Math.round((ks-er)/ks*100);const score=Math.round(wpm*acc/10);const ok=acc>=85;
+if(ok&&cur<4&&!prog.includes(cur+2)){prog.push(cur+2);save()}
+$("rt").textContent=ok?"LEVEL "+(cur+1)+" LULUS! 🎉":"Belum lulus — akurasi perlu ≥ 85%";$("rs").textContent=score;$("rd").textContent=`${wpm} WPM · akurasi ${acc}% · ${er} salah`;$("nx").classList.toggle("hide",!(ok&&cur<4));$("nx").onclick=()=>play(cur+1);go("res");mood(ok?"yay":"oops");
+if(db){try{await db.collection("scores").add({name,level:cur+1,levelName:LV[cur].n,wpm,acc,score,ts:Date.now()})}catch(e){toast("Skor gagal tersimpan ke server")}}else toast("Mode offline: skor tidak terkirim ke admin")}
+(async()=>{try{db=await claude.use("db");usr=await claude.use("user")}catch(e){}})();
+let lbU=null,lbR=[],lbF=0,ck=0,ckT=null;
+function tap(){ck++;clearTimeout(ckT);ckT=setTimeout(()=>ck=0,2500);if(ck>=5){ck=0;$("adl").classList.remove("hide");openAdmin()}}
+function drawLb(r){if(r)lbR=r;const b=$("lbb");b.innerHTML="";const tabs=document.createElement("div");tabs.className="row";[0,1,2,3,4,5].forEach(i=>{const t=document.createElement("button");t.className="btn sm"+(lbF==i?" pu":"");t.textContent=i?"Level "+i:"Semua";t.onclick=()=>{lbF=i;drawLb()};tabs.appendChild(t)});b.appendChild(tabs);
+const best={};lbR.filter(x=>!lbF||x.level==lbF).forEach(x=>{const k=String(x.name).toLowerCase();if(!best[k]||x.score>best[k].score)best[k]=x});
+const top=Object.values(best).sort((p,q)=>q.score-p.score).slice(0,10);
+if(!top.length){const p=document.createElement("p");p.textContent="Belum ada skor. Jadi yang pertama!";b.appendChild(p);return}
+const tb=document.createElement("table");tb.innerHTML="<thead><tr><th>#</th><th>Nama</th><th>Level</th><th>WPM</th><th>Skor</th></tr></thead>";const tbd=document.createElement("tbody");top.forEach((x,i)=>{const tr=document.createElement("tr");[["🥇","🥈","🥉"][i]||i+1,x.name,x.level,x.wpm,x.score].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td)});tbd.appendChild(tr)});tb.appendChild(tbd);const w=document.createElement("div");w.className="sc";w.appendChild(tb);b.appendChild(w)}
+function openLb(){go("lb");const b=$("lbb");b.textContent="Memuat…";if(!db){b.textContent="Leaderboard belum tersedia (mode offline).";return}
+if(lbU)lbU();const to=setTimeout(()=>{b.textContent="Gagal memuat leaderboard."},10000);
+lbU=db.collection("scores").onSnapshot(s=>{clearTimeout(to);drawLb(s.docs.map(d=>d.data()))},()=>{clearTimeout(to);b.textContent="Tidak bisa membaca data."})}
+async function openAdmin(){go("admin");const box=$("adm");let ok=false;try{ok=usr&&await usr.canEdit()}catch(e){}
+if(!ok){box.innerHTML="";const p=document.createElement("p");p.textContent="Halaman ini khusus admin. Buka tautan artifact dari akun pemilik/editor untuk melihat dashboard.";box.appendChild(p);return}
+if(!db){box.textContent="Database belum tersedia.";return}
+box.innerHTML=`<div class="stats"><div class="st">PEMAIN<b id="s1">0</b></div><div class="st">SESI<b id="s2">0</b></div><div class="st">RATA-RATA SKOR<b id="s3">0</b></div><div class="st">SKOR TERTINGGI<b id="s4">0</b></div></div><div class="row"><input id="q" placeholder="Cari nama…" style="max-width:260px;font-size:16px;padding:8px"><button class="btn sm pu" id="bc">⬇ CSV</button><button class="btn sm yl" id="bx">⬇ Excel</button></div><div class="sc"><table><thead><tr><th>#</th><th>Nama</th><th>Level</th><th>WPM</th><th>Akurasi</th><th>Skor</th><th>Waktu</th><th>Aksi</th></tr></thead><tbody id="tb"></tbody></table></div>`;
+let rows=[];const draw=()=>{const f=$("q").value.toLowerCase();const r=rows.filter(x=>x.name.toLowerCase().includes(f));const tb=$("tb");tb.innerHTML="";r.forEach((x,i)=>{const tr=document.createElement("tr");[i+1,x.name,x.level+" · "+x.levelName,x.wpm,x.acc+"%",x.score,new Date(x.ts).toLocaleString("id-ID")].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td)});const td=document.createElement("td");const e=document.createElement("button");e.className="btn sm";e.textContent="✎";e.onclick=async()=>{const v=prompt("Skor baru untuk "+x.name,x.score);if(v!==null&&!isNaN(+v))try{await db.collection("scores").doc(x.id).update({score:+v})}catch(er){toast("Gagal mengubah")}};const d=document.createElement("button");d.className="btn sm pu";d.textContent="🗑";d.style.marginLeft="6px";d.onclick=async()=>{if(confirm("Hapus data "+x.name+"?"))try{await db.collection("scores").doc(x.id).delete()}catch(er){toast("Gagal menghapus")}};td.append(e,d);tr.appendChild(td);tb.appendChild(tr)});
+$("s1").textContent=new Set(rows.map(x=>x.name.toLowerCase())).size;$("s2").textContent=rows.length;$("s3").textContent=rows.length?Math.round(rows.reduce((a,x)=>a+x.score,0)/rows.length):0;$("s4").textContent=rows.length?Math.max(...rows.map(x=>x.score)):0};
+$("q").oninput=draw;if(unsub)unsub();unsub=db.collection("scores").orderBy("ts","desc").onSnapshot(s=>{rows=s.docs.map(d=>({id:d.id,...d.data()}));draw()},()=>toast("Tidak bisa membaca data"));
+const hd=["Nama","Level","Nama Level","WPM","Akurasi (%)","Skor","Waktu"];const arr=()=>rows.map(x=>[x.name,x.level,x.levelName,x.wpm,x.acc,x.score,new Date(x.ts).toLocaleString("id-ID")]);
+const dl=async(fn,data)=>{try{const d=await claude.use("downloads");if(!d){toast("Unduhan tidak tersedia");return}await d.save({filename:fn,data})}catch(e){}};
+$("bc").onclick=()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"';dl("keysmash-skor.csv","\ufeff"+[hd,...arr()].map(r=>r.map(q).join(",")).join("\n"))};
+$("bx").onclick=()=>{if(!window.XLSX){toast("Library Excel gagal dimuat");return}const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([hd,...arr()]),"Skor");dl("keysmash-skor.xlsx",XLSX.write(wb,{type:"array",bookType:"xlsx"}))}}
+$("nm").addEventListener("keydown",e=>{if(e.key=="Enter")start()});
+</script></body></html>
