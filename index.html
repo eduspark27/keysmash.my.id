@@ -65,6 +65,14 @@ footer{text-align:center;padding:20px;font-size:13px}footer a{color:var(--ink);f
 .stp b{display:inline-block;background:var(--pk);color:#14061f;border:3px solid var(--ink);width:36px;height:36px;line-height:30px;text-align:center;font-size:20px}.stp h4{margin:8px 0 4px;font-size:18px}.stp p{margin:0;font-size:14px}
 .chips{display:flex;gap:10px;flex-wrap:wrap}.chip{border:3px solid var(--ink);padding:8px 12px;background:var(--card);font-weight:700;box-shadow:3px 3px 0 var(--ink)}.chip i{font-style:normal;background:var(--pk);color:#14061f;border:2px solid var(--ink);padding:0 7px;margin-right:6px}
 .tip{margin-top:22px;border:4px dashed var(--ink);padding:12px 16px;background:var(--yl);color:#14061f;font-weight:700}
+/* jari & sertifikat */
+.k{background:var(--fc,var(--card));color:#14061f}
+.k.on{background:var(--fc);transform:translate(2px,2px) scale(1.15);box-shadow:0 0 0 4px var(--ink);position:relative;z-index:1;animation:pp .5s infinite alternate}
+@keyframes pp{to{filter:brightness(1.2)}}
+.hands{width:min(440px,92%);margin-top:6px}
+.fg{stroke:#14061f;stroke-width:3;transform-box:fill-box;transform-origin:bottom;transition:.1s;opacity:.8}
+.fg.on{transform:translateY(-12px) scale(1.08);opacity:1;stroke-width:4;animation:fgp .5s infinite alternate}@keyframes fgp{to{filter:brightness(1.2)}}
+.fnm{font-weight:700;background:var(--yl);color:#14061f;border:3px solid var(--ink);padding:4px 12px;box-shadow:3px 3px 0 var(--ink);margin-top:8px;min-height:32px}
 </style></head><body>
 <div class="bar"><div class="logo" onclick="go('levels')">KEYSMASH!</div><div class="sp"></div><div class="who hide" id="who"></div></div>
 <div class="tick"><div>★ TYPE FASTER ★ SMASH THE KEYS ★ 10 FINGERS ONLY ★ NO LOOKING DOWN ★ LEVEL UP ★ TYPE FASTER ★ SMASH THE KEYS ★ 10 FINGERS ONLY ★ NO LOOKING DOWN ★ LEVEL UP ★&nbsp;</div></div>
@@ -92,7 +100,7 @@ footer{text-align:center;padding:20px;font-size:13px}footer a{color:var(--ink);f
 <div class="stats"><div class="st">WPM<b id="w">0</b></div><div class="st">AKURASI<b id="a">100%</b></div><div class="st">SALAH<b id="e">0</b></div><div class="st">PROGRES<b id="p">0%</b></div></div>
 <div class="txt" id="txt" tabindex="0"></div><div class="kb" id="kb"></div></div></section>
 
-<section id="s-res" class="card hide" style="text-align:center"><div id="mascot3" style="width:150px;margin:auto"></div><h2 id="rt"></h2><div class="big" id="rs"></div><p id="rd" style="font-size:18px"></p><div class="row" style="justify-content:center"><button class="btn" onclick="play(cur)">ULANGI</button><button class="btn pu" id="nx">LEVEL BERIKUTNYA</button><button class="btn yl" onclick="go('levels')">MENU</button></div></section>
+<section id="s-res" class="card hide" style="text-align:center"><div id="mascot3" style="width:150px;margin:auto"></div><h2 id="rt"></h2><div class="big" id="rs"></div><p id="rd" style="font-size:18px"></p><div class="row" style="justify-content:center"><button class="btn" onclick="play(cur)">ULANGI</button><button class="btn pu" id="nx">LEVEL BERIKUTNYA</button><button class="btn yl" onclick="go('levels')">MENU</button><button class="btn pu hide" id="cb" onclick="dlCert()">🎓 SERTIFIKAT</button></div></section>
 
 <section id="s-lb" class="card hide"><div class="row"><button class="btn sm yl" onclick="go(name?'levels':'id')">← Kembali</button></div><h2>🏆 Leaderboard Top 10</h2><div id="lbb"></div></section>
 
@@ -108,6 +116,25 @@ const LV=[
 {n:"Angka & Simbol",d:"Baris angka, tanda baca, paragraf",l:["Tanggal 17 Agustus 2026, pukul 08.30 - lomba #1!","Kode: A1-B2-C3; skor (95) dan 100!","Total 1.250 + 3.750 = 5.000 poin.","Level 5 selesai (100%), hebat banget!"]}];
 const ROWS=["1234567890-","qwertyuiop","asdfghjkl;'","zxcvbnm,."];
 const SH={"!":"1","#":"3","(":"9",")":"0",":":";"};
+const FC=["#ff4fa3","#ffb84f","#ffe45e","#7cf29a","#5ad1ff","#b794ff","#ff8a8a","#5eead4"];
+const FN=["Kelingking kiri","Jari manis kiri","Jari tengah kiri","Telunjuk kiri","Telunjuk kanan","Jari tengah kanan","Jari manis kanan","Kelingking kanan"];
+const FG={};["1qaz","2wsx","3edc","4rfv5tgb","6yhn7ujm","8ik,","9ol.","0p;'-"].forEach((t,i)=>[...t].forEach(ch=>FG[ch]=i));
+const FX=[14,52,90,128,262,300,338,376],FH=[52,68,76,66,66,76,68,52];
+const HANDS='<svg class="hands" viewBox="0 0 420 130">'+FX.map((x,i)=>`<rect class="fg" id="fg${i}" x="${x}" y="${96-FH[i]}" width="30" height="${FH[i]+8}" rx="15" fill="${FC[i]}"/>`).join("")+'<rect x="8" y="92" width="162" height="34" rx="12" fill="#ffd9b8" stroke="#14061f" stroke-width="3"/><rect x="250" y="92" width="162" height="34" rx="12" fill="#ffd9b8" stroke="#14061f" stroke-width="3"/><g class="fg" id="th"><ellipse cx="190" cy="112" rx="22" ry="12" fill="#e5e5e5"/><ellipse cx="230" cy="112" rx="22" ry="12" fill="#e5e5e5"/></g></svg>';
+let cert=null;
+async function dlCert(){if(!cert)return;const nm=cert.n||name;try{await document.fonts.load("700 80px 'Space Grotesk'")}catch(e){}
+const W=1600,H=1130,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d"),F="'Space Grotesk',system-ui,sans-serif";
+x.fillStyle="#f3e8ff";x.fillRect(0,0,W,H);x.fillStyle="#c9a6ff";for(let i=0;i<W;i+=40)for(let j=0;j<H;j+=40){x.beginPath();x.arc(i+20,j+20,2.5,0,7);x.fill()}
+const B=(a,b,w,h,f)=>{x.fillStyle="#14061f";x.fillRect(a+12,b+12,w,h);x.fillStyle=f;x.fillRect(a,b,w,h);x.lineWidth=8;x.strokeStyle="#14061f";x.strokeRect(a,b,w,h)};
+const T=(t,px,py,sz,col,wt)=>{x.fillStyle=col;x.font=(wt||"700")+" "+sz+"px "+F;x.textAlign="center";x.fillText(t,px,py)};
+B(70,70,1460,990,"#fff");B(70,70,1460,150,"#8b3dff");T("KEYSMASH!",806,184,88,"#ff4fa3");T("KEYSMASH!",800,178,88,"#fff");
+T("SERTIFIKAT KEAHLIAN MENGETIK 10 JARI",800,310,52,"#14061f");T("diberikan kepada",800,385,36,"#14061f","500");
+B(190,420,1220,150,"#ffe45e");let sz=100;x.font="700 "+sz+"px "+F;while(x.measureText(nm).width>1120&&sz>30){sz-=4;x.font="700 "+sz+"px "+F}T(nm,800,420+95+sz/3.2,sz,"#14061f");
+T("telah menyelesaikan seluruh 5 level latihan mengetik 10 jari",800,665,38,"#14061f","500");
+[["WPM",cert.wpm,"#ff4fa3"],["AKURASI",cert.acc+"%","#ffe45e"],["SKOR",cert.score,"#b9f0ff"]].forEach((q,i)=>{const a=200+i*420;B(a,710,360,170,q[2]);T(String(q[1]),a+180,815,84,"#14061f");T(q[0],a+180,862,30,"#14061f","500")});
+B(1330,905,130,130,"#ff4fa3");x.fillStyle="#fff";[1370,1424].forEach(e=>{x.beginPath();x.arc(e,955,16,0,7);x.fill();x.stroke()});x.fillStyle="#14061f";[1374,1420].forEach(e=>{x.beginPath();x.arc(e,957,7,0,7);x.fill()});x.beginPath();x.arc(1397,988,20,0.15*Math.PI,0.85*Math.PI);x.lineWidth=7;x.stroke();
+const id="KS-"+Date.now().toString(36).toUpperCase();T(new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}),480,985,34,"#14061f");T("Diterbitkan otomatis oleh KEYSMASH",480,1030,26,"#14061f","500");T("ID: "+id,1100,1030,26,"#14061f","500");
+c.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="Sertifikat-KEYSMASH-"+nm.replace(/[^a-z0-9]+/gi,"-")+".png";document.body.appendChild(a);a.click();a.remove()},"image/png")}
 const MSG={yay:["Keren banget! 🔥","Jarimu ngebut!","Mantap, lanjut!"],oops:["Ups, salah tombol!","Pelan-pelan aja~","Fokus, fokus!"]};
 const $=id=>document.getElementById(id);
 let name="",cur=0,prog=[1],T="",I=0,er=0,ks=0,t0=0,tm=null,done=false,db=null,usr=null,unsub=null;
@@ -121,9 +148,9 @@ try{name=localStorage.getItem("ks_name")||"";prog=JSON.parse(localStorage.getIte
 if(name)$("nm").value=name;
 function save(){try{localStorage.setItem("ks_name",name);localStorage.setItem("ks_prog",JSON.stringify(prog))}catch(e){}}
 function start(){const v=$("nm").value.trim().replace(/\s+/g," ");if(v.length<3||!v.includes(" ")&&v.length<3){toast("Isi nama lengkapmu dulu ya!");$("nm").focus();return}name=v;save();$("who").textContent="👤 "+name;$("who").classList.remove("hide");go("levels")}
-function drawLv(){$("hi").textContent="Halo, "+name.split(" ")[0]+"! Pilih level:";$("lv").innerHTML="";LV.forEach((L,i)=>{const open=i==0||prog.includes(i+1);const d=document.createElement("div");d.className="lc"+(open?"":" lock");d.innerHTML=`<div class="n">${i+1}</div><h3></h3><p></p><span class="pill">${open?"TERBUKA":"🔒 TERKUNCI"}</span>`;d.querySelector("h3").textContent=L.n;d.querySelector("p").textContent=L.d;const b=document.createElement("button");b.className="btn sm";b.style.marginTop="10px";b.textContent=open?"MAIN":"Kunci";b.disabled=!open;b.onclick=()=>play(i);d.appendChild(b);$("lv").appendChild(d)})}
-function kb(){$("kb").innerHTML=ROWS.map((r,i)=>`<div class="kr" style="margin-left:${i*10}px">${[...r].map(c=>`<div class="k" data-k="${c}">${c}</div>`).join("")}</div>`).join("")+`<div class="kr"><div class="k sp" data-k=" ">SPASI</div></div>`}
-function hl(){document.querySelectorAll(".k.on").forEach(k=>k.classList.remove("on"));let c=T[I];if(!c)return;c=SH[c]||c.toLowerCase();const k=document.querySelector(`.k[data-k="${CSS.escape(c)}"]`);if(k)k.classList.add("on")}
+function drawLv(){$("hi").textContent="Halo, "+name.split(" ")[0]+"! Pilih level:";$("lv").innerHTML="";LV.forEach((L,i)=>{const open=i==0||prog.includes(i+1);const d=document.createElement("div");d.className="lc"+(open?"":" lock");d.innerHTML=`<div class="n">${i+1}</div><h3></h3><p></p><span class="pill">${open?"TERBUKA":"🔒 TERKUNCI"}</span>`;d.querySelector("h3").textContent=L.n;d.querySelector("p").textContent=L.d;const b=document.createElement("button");b.className="btn sm";b.style.marginTop="10px";b.textContent=open?"MAIN":"Kunci";b.disabled=!open;b.onclick=()=>play(i);d.appendChild(b);$("lv").appendChild(d)});try{const sc=JSON.parse(localStorage.getItem("ks_cert")||"null");if(sc&&sc.n==name){const d=document.createElement("div");d.className="lc";d.innerHTML='<div class="n">🎓</div><h3>Sertifikat Kamu</h3><p>Kamu sudah menyelesaikan semua level!</p>';const b=document.createElement("button");b.className="btn sm pu";b.textContent="UNDUH";b.onclick=()=>{cert=sc;dlCert()};d.appendChild(b);$("lv").appendChild(d)}}catch(e){}}
+function kb(){$("kb").innerHTML=ROWS.map((r,i)=>`<div class="kr" style="margin-left:${i*10}px">${[...r].map(c=>`<div class="k" data-k="${c}" style="--fc:${FC[FG[c]]}">${c}</div>`).join("")}</div>`).join("")+`<div class="kr"><div class="k sp" data-k=" " style="--fc:#e5e5e5">SPASI</div></div>`+HANDS+`<div id="fn" class="fnm"></div>`}
+function hl(){document.querySelectorAll(".k.on,.fg.on").forEach(k=>k.classList.remove("on"));let c=T[I];if(!c){$("fn").textContent="";return}const sh=c!==c.toLowerCase()||"!#():".includes(c);c=SH[c]||c.toLowerCase();const k=document.querySelector(`.k[data-k="${CSS.escape(c)}"]`);if(k)k.classList.add("on");const f=FG[c];const e=document.getElementById(f===undefined?"th":"fg"+f);if(e)e.classList.add("on");$("fn").textContent="Pakai: "+(f===undefined?"Jempol":FN[f])+(sh?" + Shift":"")}
 function rnd(a){return a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1])}
 function play(i){cur=i;const L=LV[i];T=rnd(L.l).slice(0,3).join(" ");I=0;er=0;ks=0;t0=0;done=false;clearInterval(tm);$("gt").textContent="LEVEL "+(i+1)+" · "+L.n;kb();draw();stat();go("game");mood(null,"Klik kotak teks lalu mulai ngetik!");$("txt").focus()}
 function draw(){const t=$("txt");t.innerHTML="";[...T].forEach((c,i)=>{const s=document.createElement("span");s.textContent=c==" "?"\u00a0":c;s.className=i<I?"d":i==I?"c":"";s.id="c"+i;t.appendChild(s)});hl()}
@@ -131,7 +158,7 @@ function stat(){const m=t0?(Date.now()-t0)/60000:0;const w=m>0?Math.round(I/5/m)
 document.addEventListener("keydown",e=>{if($("s-game").classList.contains("hide")||done||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key.length!=1)return;e.preventDefault();if(!t0){t0=Date.now();tm=setInterval(stat,250)}ks++;if(e.key==T[I]){I++;const c=$("c"+(I-1));if(c)c.className="d";const n=$("c"+I);if(n)n.className="c";if(I%12==0)mood("yay",MSG.yay[I/12%3|0]);hl();stat();if(I>=T.length)finish()}else{er++;mood("oops",MSG.oops[er%3]);const c=$("c"+I);c.classList.add("x");setTimeout(()=>c.classList.remove("x"),250);stat()}});
 async function finish(){done=true;clearInterval(tm);const m=(Date.now()-t0)/60000;const wpm=Math.round(T.length/5/m);const acc=Math.round((ks-er)/ks*100);const score=Math.round(wpm*acc/10);const ok=acc>=85;
 if(ok&&cur<4&&!prog.includes(cur+2)){prog.push(cur+2);save()}
-$("rt").textContent=ok?"LEVEL "+(cur+1)+" LULUS! 🎉":"Belum lulus — akurasi perlu ≥ 85%";$("rs").textContent=score;$("rd").textContent=`${wpm} WPM · akurasi ${acc}% · ${er} salah`;$("nx").classList.toggle("hide",!(ok&&cur<4));$("nx").onclick=()=>play(cur+1);go("res");mood(ok?"yay":"oops");
+$("rt").textContent=ok?"LEVEL "+(cur+1)+" LULUS! 🎉":"Belum lulus — akurasi perlu ≥ 85%";$("rs").textContent=score;$("rd").textContent=`${wpm} WPM · akurasi ${acc}% · ${er} salah`;$("nx").classList.toggle("hide",!(ok&&cur<4));$("nx").onclick=()=>play(cur+1);cert=ok&&cur==4?{wpm,acc,score,n:name}:null;$("cb").classList.toggle("hide",!cert);if(cert)try{localStorage.setItem("ks_cert",JSON.stringify(cert))}catch(e){}go("res");mood(ok?"yay":"oops");
 if(db){try{const ts=Date.now();await db.collection("scores").add({name,level:cur+1,levelName:LV[cur].n,wpm,acc,score,ts});const id=(cur+1)+"_"+(name.toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,60)||"x");const ref=db.collection("leaderboard").doc(id);const o=await ref.get();if(!o.exists||o.data().score<score)await ref.set({name,level:cur+1,wpm,score,ts})}catch(e){toast("Skor gagal tersimpan ke server")}}else toast("Mode offline: skor tidak terkirim ke admin")}
 /* ====== ISI BAGIAN INI ====== */
 const ADMIN_EMAIL="mirzamaulana235@gmail.com";
